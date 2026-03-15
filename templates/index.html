@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff5e62;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #ff5e62;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e14b50;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+<form action="/order" method="post">
+
+<h2>🍔 Order Food</h2>
+
+<div class="section">
+<h3>Select Food</h3>
+<!-- <input type="checkbox" name="food" value="burger"> Burger (200)<br>
+<input type="checkbox" name="food" value="pizza"> Pizza (500)<br>
+<input type="checkbox" name="food" value="pasta"> Pasta (300)<br> -->
+{% for key, food in foods.items() %}
+    <input type="checkbox" name="food" value="{{ key }}"> {{ food.get_name() }} ({{ food.get_price() }})<br>
+{% endfor %}
+</div>
+
+<div class="section">
+<h3>Select Customer Type</h3>
+<input type="radio" name="customer" value="regular" required> Regular<br>
+<input type="radio" name="customer" value="vip"> VIP<br>
+<input type="radio" name="customer" value="student"> Student<br>
+</div>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Result</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            color: #5b86e5;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f0f0f0;
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .total {
+            font-size: 22px;
+            color: #36d1dc;
+            margin-top: 15px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #5b86e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background: #4a73c4;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>🧾 Order Summary</h2>
+
+<p><strong>Customer Type:</strong> {{ type }}</p>
+
+<p><strong>Selected Foods:</strong></p>
+<ul>
+{% for food in selected %}
+<li>{{ food }}</li>
+{% endfor %}
+</ul>
+
+<p class="total">Total Bill: {{ total }}</p>
+
+<a href="/">Order Again</a>
+
+</div>
+
+</body>
+</html>
